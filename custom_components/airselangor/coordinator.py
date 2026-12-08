@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from airselangor import (
@@ -70,11 +71,23 @@ class AirSelangorCoordinator(DataUpdateCoordinator[dict[str, AccountData]]):
             ) from err
 
         missing = self.selected - result.keys()
+        issue_id = f"accounts_missing_{self.config_entry.entry_id}"
         if missing:
             _LOGGER.warning(
                 "Air Selangor accounts no longer linked to this login: %s",
                 ", ".join(sorted(missing)),
             )
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="accounts_missing",
+                translation_placeholders={"accounts": ", ".join(sorted(missing))},
+            )
+        else:
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
 
         for data in result.values():
             try:

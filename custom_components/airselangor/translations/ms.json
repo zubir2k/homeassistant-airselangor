@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Air Selangor",
+        "description": "Log masuk menggunakan akaun yang sama seperti di airselangor.com atau aplikasi Air Selangor.",
+        "data": {
+          "login_id": "ID Log Masuk (No. KP, pasport atau nombor syarikat)",
+          "password": "Kata laluan"
+        }
+      },
+      "accounts": {
+        "title": "Pilih akaun air",
+        "description": "Pilih akaun air untuk ditambah ke Home Assistant.",
+        "data": {
+          "accounts": "Akaun air"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sahkan semula Air Selangor",
+        "description": "Kata laluan untuk {login_id} tidak lagi sah. Sila masukkan kata laluan terkini.",
+        "data": {
+          "password": "Kata laluan"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurasi semula Air Selangor",
+        "description": "Kemas kini kelayakan log masuk Air Selangor anda.",
+        "data": {
+          "login_id": "ID Log Masuk (No. KP, pasport atau nombor syarikat)",
+          "password": "Kata laluan"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "ID log masuk atau kata laluan tidak sah (akaun akan dikunci selepas 5 percubaan gagal).",
+      "cannot_connect": "Tidak dapat menghubungi Air Selangor. Sila cuba lagi nanti.",
+      "no_accounts": "Tiada akaun air yang dipautkan ke log masuk ini.",
+      "select_at_least_one": "Sila pilih sekurang-kurangnya satu akaun.",
+      "unknown": "Ralat tidak dijangka. Sila semak log."
+    },
+    "abort": {
+      "already_configured": "Log masuk Air Selangor ini telah pun dikonfigurasi.",
+      "reauth_successful": "Pengesahan semula berjaya.",
+      "reconfigure_successful": "Konfigurasi semula berjaya.",
+      "wrong_account": "Log masuk tersebut milik pengguna Air Selangor yang berlainan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Akaun air",
+        "data": {
+          "accounts": "Akaun air"
+        }
+      }
+    },
+    "error": {
+      "select_at_least_one": "Sila pilih sekurang-kurangnya satu akaun."
+    },
+    "abort": {
+      "invalid_auth": "Kelayakan yang disimpan telah ditolak. Sila sahkan semula terlebih dahulu.",
+      "cannot_connect": "Tidak dapat menghubungi Air Selangor.",
+      "unknown": "Ralat tidak dijangka."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_bill_usage": {
+        "name": "Penggunaan bil terkini"
+      },
+      "latest_bill_amount": {
+        "name": "Jumlah bil terkini"
+      },
+      "average_monthly_usage": {
+        "name": "Purata penggunaan bulanan"
+      },
+      "usage_per_person": {
+        "name": "Penggunaan seorang"
+      },
+      "outstanding_balance": {
+        "name": "Baki tertunggak"
+      },
+      "account_credit": {
+        "name": "Kredit akaun"
+      },
+      "due_date": {
+        "name": "Tarikh akhir bayaran"
+      },
+      "bill_date": {
+        "name": "Tarikh bil"
+      },
+      "last_payment_amount": {
+        "name": "Jumlah bayaran terakhir"
+      },
+      "last_payment_date": {
+        "name": "Tarikh bayaran terakhir"
+      },
+      "account_status": {
+        "name": "Status akaun"
+      }
+    },
+    "binary_sensor": {
+      "payment_due": {
+        "name": "Bayaran perlu dijelaskan"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Segar semula"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Segar semula",
+      "description": "Dapatkan bil, baki dan bayaran terkini daripada Air Selangor sekarang tanpa menunggu kemas kini harian.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Log masuk Air Selangor",
+          "description": "Segar semula log masuk ini sahaja. Biarkan kosong untuk menyegar semula semua."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Pengesahan dengan Air Selangor gagal: {error}"
+    },
+    "entry_not_loaded": {
+      "message": "Log masuk Air Selangor tersebut belum dimuatkan."
+    },
+    "update_failed": {
+      "message": "Ralat berkomunikasi dengan Air Selangor: {error}"
+    }
+  },
+  "issues": {
+    "accounts_missing": {
+      "title": "Akaun air Air Selangor tiada",
+      "description": "Akaun air berikut yang dikonfigurasi tidak lagi dipautkan ke log masuk Air Selangor ini: {accounts}. Kemas kini akaun pilihan anda dalam Konfigurasi atau semak portal Air Selangor anda."
+    }
+  }
+}

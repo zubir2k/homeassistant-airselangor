@@ -133,5 +133,11 @@
     "update_failed": {
       "message": "Error communicating with Air Selangor: {error}"
     }
+  },
+  "issues": {
+    "accounts_missing": {
+      "title": "Air Selangor water accounts missing",
+      "description": "The following configured water accounts are no longer linked to this Air Selangor login: {accounts}. Update your selected accounts in Configure or check your Air Selangor portal."
+    }
   }
 }
