@@ -130,6 +130,9 @@
     "entry_not_loaded": {
       "message": "Log masuk Air Selangor tersebut belum dimuatkan."
     },
+    "timeout": {
+      "message": "Pelayan Air Selangor sedang perlahan atau dalam penyelenggaraan ({error}). Home Assistant akan mencuba semula secara automatik."
+    },
     "update_failed": {
       "message": "Ralat berkomunikasi dengan Air Selangor: {error}"
     }

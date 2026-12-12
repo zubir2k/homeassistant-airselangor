@@ -40,6 +40,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: AirSelangorConfigEntry) 
         entry.data[CONF_LOGIN_ID],
         entry.data[CONF_PASSWORD],
         session=async_get_clientsession(hass),
+        retry_attempts=2,
+        timeout=15,
     )
     coordinator = AirSelangorCoordinator(hass, entry, client, accounts)
     # Fetches immediately when the account is added (and on every HA start),

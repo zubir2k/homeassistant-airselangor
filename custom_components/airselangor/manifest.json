@@ -21,7 +21,7 @@
   ],
   "quality_scale": "silver",
   "requirements": [
-    "python-airselangor==0.1.1"
+    "python-airselangor==0.1.3"
   ],
-  "version": "0.1.12"
+  "version": "0.1.13"
 }

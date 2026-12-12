@@ -130,6 +130,9 @@
     "entry_not_loaded": {
       "message": "That Air Selangor login isn't loaded."
     },
+    "timeout": {
+      "message": "Air Selangor's server is currently slow or under maintenance ({error}). Home Assistant will retry automatically."
+    },
     "update_failed": {
       "message": "Error communicating with Air Selangor: {error}"
     }

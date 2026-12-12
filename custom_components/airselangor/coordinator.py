@@ -15,6 +15,7 @@ from airselangor import (
     AirSelangorAuthError,
     AirSelangorClient,
     AirSelangorError,
+    AirSelangorTimeoutError,
 )
 
 from .const import CONF_ACCOUNT_NUMBER, DEFAULT_SCAN_INTERVAL, DOMAIN
@@ -61,6 +62,12 @@ class AirSelangorCoordinator(DataUpdateCoordinator[dict[str, AccountData]]):
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN,
                 translation_key="auth_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
+        except AirSelangorTimeoutError as err:
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="timeout",
                 translation_placeholders={"error": str(err)},
             ) from err
         except AirSelangorError as err:
