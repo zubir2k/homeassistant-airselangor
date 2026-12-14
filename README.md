@@ -120,6 +120,12 @@ The integration communicates securely with the Air Selangor portal over HTTPS us
 
 This is an unofficial community integration and is not officially affiliated with Air Selangor.
 
+## 🗑️ Removal
+
+1. Go to **Settings > Devices & services**, select **Air Selangor**, open the three-dot menu on the entry, and click **Delete**.
+2. Open **HACS** (or **Settings > Marketplace** on HA 2026.11+), find **Air Selangor**, and select **Remove**.
+3. Restart Home Assistant.
+
 ## 📢 Disclaimer & Data Source
 
 ### Important Notice & Reliability Disclaimer
