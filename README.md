@@ -146,4 +146,13 @@ This integration retrieves account, billing, payment and household usage informa
 ## 🎖️ Credits & Acknowledgements
 
 * Water account data comes from [Air Selangor](https://www.airselangor.com/) (Pengurusan Air Selangor Sdn Bhd), accessed with each user's own login.
-* Join the local community discussion at [Home Assistant Malaysia](https://www.facebook.com/groups/homeassistantmalaysia).
+
+## 📢 Join us
+
+<a href="https://home-assistant.my">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+  </picture>
+</a>
